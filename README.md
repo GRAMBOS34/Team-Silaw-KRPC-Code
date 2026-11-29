@@ -64,7 +64,17 @@ Based on the docs, we're limited to editing whatever is in this directory. That'
 /krpc7th-simulator/users/catkin_ws/src/krpc_user
 ```
 
-And you may also notice that you don't have a lot of the python modules. _I THINK_ it'll be fine as they probably exist within the docker image, its just that you're kind of stuck with seeing the error squiggles if you're using a proper code editor like VS Code (hopefully)
+## Using Dev Containers
+
+And you may also notice that you don't have a lot of the python modules. You can fix the error squiggles by opening the working directory in a dev container. The container is already provided and you need only to follow these steps
+
+1. Install the `Dev Containers` extension on vs code
+2. Press `CTRL + SHIFT + P`
+3. Find `Dev Containers: Reopen in Container`
+
+You can also just reopen VS Code and a pop-up should show asking if you want to open it in a dev container.
+
+Do note that I only did this because I did this in Arch so your mileage may vary.
 
 # Commiting Code
 

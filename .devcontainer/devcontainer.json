@@ -1,0 +1,43 @@
+{
+    "name": "KRPC editor attempt",
+    "image": "osrf/ros:noetic-desktop",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/ws/src/project,type=bind",
+    "workspaceFolder": "/ws/src/project",
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "username": "dev",
+            "userUid": "automatic",
+            "userGid": "automatic"
+        }
+    },
+    "remoteUser": "dev",
+    "postCreateCommand": "echo 'source /opt/ros/noetic/setup.bash' >> ~/.bashrc",
+    "containerEnv": {
+        "PYTHONPATH": "/opt/ros/noetic/lib/python3/dist-packages"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-iot.vscode-ros",
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-vscode.cmake-tools"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/bin/python3",
+                "python.analysis.extraPaths": [
+                    "/opt/ros/noetic/lib/python3/dist-packages"
+                    // add the generated message modules once you have them,
+                    // e.g. "/ws/devel/lib/python2.7/dist-packages"
+                ],
+                "C_Cpp.default.cppStandard": "c++14",
+                "C_Cpp.default.includePath": [
+                    "${workspaceFolder}/**",
+                    "/opt/ros/noetic/include"
+                    // e.g. "/ws/devel/include"
+                ]
+            }
+        }
+    }
+}
