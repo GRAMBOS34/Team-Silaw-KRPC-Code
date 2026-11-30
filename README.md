@@ -27,9 +27,8 @@ That's why if you check the folder you may see that its just the original files.
 ## 1. Stuck at Step 12/61 of the build
 
 - I figured out that the `PLATFORM_ARG` variable was initialized in the Dockerfile but no value was assigned to it.
-- I changed the bash script so it did that
-- **HOWEVER**, if you're using a computer using the ARM architecture, just use the original script, it might work
-- Change the `build.sh` file in the original directory to the one in the `build_mods` folder
+- I changed `Dockerfile.krpc-base` to fix that, there should be some comments in there that shows which one
+- Change the `Dockerfile.krpc-base` in the simulator directory to the one located in `/krpc7th-simulator/docker`
 
 ## 2. Stuck at step 54/61 of the build
 
@@ -55,6 +54,16 @@ cd krpc7th-simulator
 ```
 
 And then open a browser and open `https://localhost`
+
+## Note on Running the Simulator
+
+Right now the code uses the C++ code for the bot in `user_template_node.cpp`
+
+You can change it to use the python implementation should you wish when you go to this path:
+
+```
+krpc7th-simulator/users/catkin_ws/src/krpc_user/launch/krpc_user.launch
+```
 
 # Making Code
 

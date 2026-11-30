@@ -29,9 +29,13 @@ public:
         action_active_(false),
         started_(false)
     {
+        // Basically tells the topic that the program has started
         start_sub_ = nh_.subscribe("/ib2_user/start", 1, &UserTemplate::startCallback, this); // DO NOT REMOVE THIS LINE
-        stop_service_ = nh_.advertiseService("/ib2_user/stop", &UserTemplate::stopProcessing, this); // DO NOT REMOVE THIS LINE
 
+        // Requests for the program to stop
+        stop_service_ = nh_.advertiseService("/ib2_user/stop", &UserTemplate::stopProcessing, this); // DO NOT REMOVE THIS LINE
+        
+        // Initialization stuff
         mission_start_ = nh_.serviceClient<krpc_ib2_msgs::MissionStart>("/event/mission_start");
         mission_finished_ = nh_.serviceClient<krpc_ib2_msgs::MissionFinished>("/event/mission_finished");
         checkpoints_ = nh_.serviceClient<krpc_ib2_msgs::CheckPoints>("/mission/get_checkpoints");
@@ -54,44 +58,62 @@ private:
     bool action_active_;
     bool started_;
 
+    // Checks the status of MissionStart
     bool notifyMissionStart() {
-        mission_start_.waitForExistence();
-        krpc_ib2_msgs::MissionStart service;
+        mission_start_.waitForExistence(); // Wait until the service is available
+        krpc_ib2_msgs::MissionStart service; // Gets the data from the MissionStart topic
         if (!mission_start_.call(service)) return false;
         ROS_INFO("mission_start result: success=%s message=%s", service.response.success ? "true" : "false", service.response.message.c_str());
-        return service.response.success;
+        return service.response.success; // Return the status of MissionStart
     }
 
+    // Checks the status of MissionFinished
     bool notifyMissionFinished() {
-        mission_finished_.waitForExistence();
-        krpc_ib2_msgs::MissionFinished service;
+        mission_finished_.waitForExistence(); // Wait until the service is available
+        krpc_ib2_msgs::MissionFinished service; // Gets the data from the MissionFinished topic
         if (!mission_finished_.call(service)) return false;
         ROS_INFO("mission_finished result: success=%s message=%s", service.response.success ? "true" : "false", service.response.message.c_str());
-        return service.response.success;
+        return service.response.success; // Return the status of MissionFinished
     }
 
+    // Find the checkpoint with the lowest id number and sets it as the target
+    // ! This function is stateless so it only works for the first checkpoint
     bool resolveFirstCheckpoint(CheckpointTarget& target) {
+        // A pose is both the position and orientation in 3D space
+        // Meaning this is both the position and its rotation quaternion
         target.checkpoint_id = 1;
         target.pose.pose.orientation.w = 1.0;
-        checkpoints_.waitForExistence();
-        krpc_ib2_msgs::CheckPoints service;
+        checkpoints_.waitForExistence(); // Waits until the checkpoints are advertized
+        krpc_ib2_msgs::CheckPoints service; // Gets the data from the CheckPoints Service
         if (!checkpoints_.call(service) || !service.response.success) return true;
 
-        std::string payload = service.response.message;
-        std::replace(payload.begin(), payload.end(), '\n', ' ');
+        std::string payload = service.response.message; // Stores the coordinates of the checkpoints in a json string
+        std::replace(payload.begin(), payload.end(), '\n', ' '); // Turns the string into a one-liner
+
+        // Using regex, we extract the values we need
         const std::regex checkpoint_regex("\\\"checkpoint_id\\\"\\s*:\\s*(-?[0-9]+).*?\\\"position\\\"\\s*:\\s*\\[\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)");
         std::sregex_iterator it(payload.begin(), payload.end(), checkpoint_regex);
         std::sregex_iterator end;
+
         bool found = false;
         for (; it != end; ++it) {
-            int id = std::stoi((*it)[1]);
+            int id = std::stoi((*it)[1]); // Converts the string into an integer
             if (found && id >= target.checkpoint_id) continue;
+
+            // Peek at the next match to find where the current checkpoint data ends
             std::sregex_iterator next = it;
             ++next;
+
+            // Convert the output of position() to a std::size_t
             const std::size_t checkpoint_start = static_cast<std::size_t>(it->position());
+
+            // The chunk for this checkpoint runs from its match start to the next match start, or the end of the string if it's the last one.
             const std::size_t checkpoint_end = next == end
                 ? payload.size()
                 : static_cast<std::size_t>(next->position());
+
+
+            // Define the default position and orientation of the target
             target.checkpoint_id = id;
             target.pose.pose.position.x = std::stod((*it)[2]);
             target.pose.pose.position.y = std::stod((*it)[3]);
@@ -100,12 +122,18 @@ private:
             target.pose.pose.orientation.y = 0.0;
             target.pose.pose.orientation.z = 0.0;
             target.pose.pose.orientation.w = 1.0;
-            const std::string checkpoint_json = payload.substr(
-                checkpoint_start, checkpoint_end - checkpoint_start);
+
+            // Define the current checkpoint
+            // Basically pulls out the current checkpoint from the payload of all checkpoints
+            const std::string checkpoint_json = payload.substr(checkpoint_start, checkpoint_end - checkpoint_start);
+
+            // Define the regex used for the quaternion
             const std::regex quaternion_regex("\\\"quaternion\\\"\\s*:\\s*\\[\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)");
             std::smatch quaternion_match;
+
+            // Update the orientation based on the new quaternion
             if (std::regex_search(checkpoint_json, quaternion_match, quaternion_regex)) {
-                target.pose.pose.orientation.x = std::stod(quaternion_match[1]);
+                target.pose.pose.orientation.x = std::stod(quaternion_match[1]); // Uses a double float
                 target.pose.pose.orientation.y = std::stod(quaternion_match[2]);
                 target.pose.pose.orientation.z = std::stod(quaternion_match[3]);
                 target.pose.pose.orientation.w = std::stod(quaternion_match[4]);
@@ -170,6 +198,7 @@ int main(int argc, char** argv) {
     ros::init(argc, argv, "krpc_user_cpp");
     ros::NodeHandle nh("~");
     UserTemplate user(nh);
+    ROS_INFO("CPP Version Running");
     user.run();
     return 0;
 }

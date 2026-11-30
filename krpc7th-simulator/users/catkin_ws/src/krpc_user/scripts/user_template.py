@@ -212,6 +212,7 @@ class UserTemplate:
             return StopProcessingUserNodeResponse(result=StopProcessingUserNodeResponse.ERROR)
 
     def run(self):
+        rospy.loginfo("PY version running")
         rospy.spin()
 
 
