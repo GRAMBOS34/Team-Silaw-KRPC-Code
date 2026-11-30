@@ -47,8 +47,9 @@ RUN sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb
 RUN wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
 RUN apt-get update && apt-get install -y gazebo9 libgazebo9 gazebo9-common
 ## Download the .deb file required for Gazebo9:
-ARG TARGETARCH
-RUN wget http://packages.osrfoundation.org/gazebo/ubuntu-stable/pool/main/g/gazebo9/libgazebo9_9.19.0-1~bionic_${TARGETARCH}.deb \
+# ! Defined TARGETARCH in the run command instead
+RUN TARGETARCH=$(dpkg --print-architecture) \ 
+    && wget http://packages.osrfoundation.org/gazebo/ubuntu-stable/pool/main/g/gazebo9/libgazebo9_9.19.0-1~bionic_${TARGETARCH}.deb \
     && dpkg -i libgazebo9_9.19.0-1~bionic_${TARGETARCH}.deb \
     && rm libgazebo9_9.19.0-1~bionic_${TARGETARCH}.deb
 
