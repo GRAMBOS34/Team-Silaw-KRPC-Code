@@ -214,8 +214,6 @@ RUN set -e; \
     source "$HOME/catkin_ws/devel/setup.bash"; \
     catkin_make -DPYTHON_EXECUTABLE=/usr/bin/python3 -DOpenCV_DIR=/usr/local/share/OpenCV ;
 
-WORKDIR $HOME/catkin_ws
-
 ################################################################################
 # KRPC setup
 ################################################################################

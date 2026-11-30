@@ -79,7 +79,9 @@ find_package(OpenCV REQUIRED)
 ## Generate added messages and services with any dependencies listed here
 # generate_messages(
 #   DEPENDENCIES
-#   ib2_msgs#   platform_msgs#   std_msgs
+#   ib2_msgs
+#   platform_msgs
+#   std_msgs
 # )
 
 ################################################
@@ -111,12 +113,12 @@ find_package(OpenCV REQUIRED)
 ## LIBRARIES: libraries you create in this project that dependent projects also need
 ## CATKIN_DEPENDS: catkin_packages dependent projects also need
 ## DEPENDS: system dependencies of this project that dependent projects also need
-catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES user_template
-#  CATKIN_DEPENDS ib2_msgs platform_msgs rospy std_msgs
-#  DEPENDS system_lib
-)
+# catkin_package(
+#   INCLUDE_DIRS include
+#   LIBRARIES user_template
+#   CATKIN_DEPENDS ib2_msgs platform_msgs rospy std_msgs
+#   DEPENDS system_lib
+# )
 
 ###########
 ## Build ##
@@ -130,10 +132,10 @@ include_directories(
   ${OpenCV_INCLUDE_DIRS}
 )
 
-catkin_install_python(PROGRAMS
-  scripts/user_template.py
-  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-)
+# catkin_install_python(PROGRAMS
+#   scripts/user_template.py
+#   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+# )
 
 ## Declare a C++ library
 # add_library(${PROJECT_NAME}
@@ -182,9 +184,9 @@ target_link_libraries(user_template_node
 
 ## Mark executables for installation
 ## See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_executables.html
-install(TARGETS user_template_node
-  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-)
+# install(TARGETS user_template_node
+#   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+# )
 
 ## Mark libraries for installation
 ## See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_libraries.html
