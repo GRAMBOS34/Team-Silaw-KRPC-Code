@@ -22,7 +22,8 @@
                 "ms-iot.vscode-ros",
                 "ms-python.python",
                 "ms-python.vscode-pylance",
-                "ms-vscode.cmake-tools"
+                "ms-vscode.cmake-tools",
+                "aaron-bond.better-comments"
             ],
             "settings": {
                 "python.defaultInterpreterPath": "/usr/bin/python3",
