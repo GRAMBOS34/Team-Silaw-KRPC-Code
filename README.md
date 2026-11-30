@@ -28,12 +28,12 @@ That's why if you check the folder you may see that its just the original files.
 
 - I figured out that the `PLATFORM_ARG` variable was initialized in the Dockerfile but no value was assigned to it.
 - I changed `Dockerfile.krpc-base` to fix that, there should be some comments in there that shows which one
-- Change the `Dockerfile.krpc-base` in the simulator directory to the one located in `/krpc7th-simulator/docker`
+- Change the `Dockerfile.krpc-base` in the simulator directory to the one located in `build_mods`
 
 ## 2. Stuck at step 54/61 of the build
 
 - I figured out that the `catkin_make` was running into issues with permissions so I explicitly changed ownership again. idk what the next touch command was for though, i just took it from gemini lmfao
-- Change the `Dockerfile.krpc-base` in the simulator directory to the one located in `/krpc7th-simulator/docker`
+- Change the `Dockerfile.krpc-base` in the simulator directory to the one located in `build_mods`
 
 ## 3. It takes a long time
 
