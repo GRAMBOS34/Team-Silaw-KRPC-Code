@@ -34,6 +34,50 @@ But in essence, this lets us manipulate the orientation using some multiplicatio
 
 This should only appear if you use the C++ node. The main reason being C++ can't parse JSON like python and turn it into a map (without using a 3rd party library anyway). So, in C++, we turn the file into one big string before we actually use regex to iterate over it and find matches.
 
+The reason why we use regex instead of a json parser in C++ is because the docs doesn't say if we can or can't add any. So to be safe, we'll just stick with stuff in the standard library.
+
 In essence, Regex is a sequence of characters that define a search pattern in text.
 
 For more information, watch this: https://www.youtube.com/watch?v=V_DzcyGTXW0
+
+## Markers
+
+This is basically just the AR tracking marks that we need to aim the camera at.
+
+For example:
+
+This is how a checkpoint looks inside the program. Check under `krpc7th-simulator/share/logs` to find more. They are labeled `cheat_sheet.json` under some directories.
+
+```json
+{
+	"checkpoint_id": 1,
+	"position": [1.4421152111823452, -0.5013235815457989, 0.6649623093633403],
+	"marker_pose": {
+		"position": [1.451, -1.001, 0.6806],
+		"quaternion": [-0.707106781187, 0.0, 0.0, 0.707106781187]
+	},
+	"score_bands": [
+		{ "radius": 0.1, "level": 3 },
+		{ "radius": 0.2, "level": 2 },
+		{ "radius": 0.3, "level": 1 }
+	],
+	"attitude": {
+		"quaternion": [
+			0.705928907230986, -0.689998801417597, 0.12254331978784033,
+			-0.10270913665940805
+		],
+		"centering_bands": [
+			{ "angle": 10.0, "level": 3 },
+			{ "angle": 20.0, "level": 2 },
+			{ "angle": 30.0, "level": 1 }
+		],
+		"roll_bands": [
+			{ "angle": 10.0, "level": 3 },
+			{ "angle": 20.0, "level": 2 },
+			{ "angle": 30.0, "level": 1 }
+		]
+	}
+}
+```
+
+`marker_pose` represents the position and quaternion of the marker. Relative to where? As of now, I do not know.
