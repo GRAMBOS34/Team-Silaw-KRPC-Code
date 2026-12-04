@@ -40,10 +40,6 @@ That's why if you check the folder you may see that its just the original files.
 - Yeah it normally does but this only applies to the first build
 - Just be glad you don't have to do it nearly 10 times, with each attempt taking nearly an hour, trying to solve issues 😃
 
-## Note
-
-Idk how much I can attribute this to my using Arch vs to it being some oversights. With Docker being a way to avoid the "But it works on my machine" type of issues, I think its probably something that kinda just slipped or some weird quirk with Arch Linux or the version of Docker I have installed, however the kernel should be the same so I don't think that's the issue tbh.
-
 # Running the Simulator
 
 Once you have successfully built the project, run `simulation.sh`
@@ -75,7 +71,9 @@ Based on the docs, we're limited to editing whatever is in this directory. That'
 
 ## Using Dev Containers
 
-And you may also notice that you don't have a lot of the python modules. You can fix the error squiggles by opening the working directory in a dev container. The container is already provided and you need only to follow these steps
+First, install the dev containers extension in VS Code.
+
+And you may also notice that you don't have a lot of the Python and/or C++ modules. You can fix the error squiggles by opening the working directory in a dev container. The container is already provided and you need only to follow these steps.
 
 1. Install the `Dev Containers` extension on vs code
 2. Press `CTRL + SHIFT + P`
@@ -83,15 +81,19 @@ And you may also notice that you don't have a lot of the python modules. You can
 
 You can also just reopen VS Code and a pop-up should show asking if you want to open it in a dev container.
 
-Do note that I only did this because I did this in Arch so your mileage may vary.
+Do you need to do this? Probably not. But if you _really_ need it, it's here.
+
+Honestly the only real use I can see right now for you guys is that we'd have a more uniform coding environment. Just keep in mind that these are the extensions that I personally use.
+
+I also want to add that you can just ignore the problem by turning off the error squiggles for the language you're using. Out of sight, out of mind I guess.
 
 # Commiting Code
 
-Just please don't stage the modified `Dockerfile.krpc-base` or the modified `build.sh` when committing
+Just please don't stage the modified build files when committing
 
 or do that idk tbh we'll see what happens
 
-It may also be a good idea for us to have separate branches and just request a merge when needed so that we don't break everything all at once by accident.
+We should also make a new branch every time we want to add a new feature and then just request a merge when needed so that we don't break everything all at once by accident.
 
 # Language Versions
 
