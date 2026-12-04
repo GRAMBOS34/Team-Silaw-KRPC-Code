@@ -127,7 +127,7 @@ find_package(OpenCV REQUIRED)
 ## Specify additional locations of header files
 ## Your package locations should be listed before other locations
 include_directories(
-# include
+  include
   ${catkin_INCLUDE_DIRS}
   ${OpenCV_INCLUDE_DIRS}
 )
@@ -147,11 +147,19 @@ include_directories(
 ## either from message generation or dynamic reconfigure
 # add_dependencies(${PROJECT_NAME} ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 
+#########################################
+## Compilation of the custom libraries ##
+#########################################
+
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
 # Optional C++ user implementation:
-add_executable(user_template_node src/user_template_node.cpp)
+
+add_executable(user_template_node 
+  src/user_template_node.cpp
+  src/checkpoint_read.cpp
+)
 add_dependencies(user_template_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 
 ## Rename C++ executable without prefix
