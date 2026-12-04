@@ -92,3 +92,14 @@ Just please don't stage the modified `Dockerfile.krpc-base` or the modified `bui
 or do that idk tbh we'll see what happens
 
 It may also be a good idea for us to have separate branches and just request a merge when needed so that we don't break everything all at once by accident.
+
+# Language Versions
+
+Please be mindful of the functions you're using in either Python or C++. In the docs, the environment is set up for these versions
+
+| Language | Version Supported | Release Year |
+| -------- | ----------------- | ------------ |
+| C++      | C++14             | 2014         |
+| Python   | Python 3.6.9      | 2019         |
+
+By today's standards, these are ancient so please be mindful.
