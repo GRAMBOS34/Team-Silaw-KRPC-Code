@@ -23,7 +23,8 @@
                 "ms-python.python",
                 "ms-python.vscode-pylance",
                 "ms-vscode.cmake-tools",
-                "aaron-bond.better-comments"
+                "aaron-bond.better-comments",
+                "esbenp.prettier-vscode"
             ],
             "settings": {
                 "python.defaultInterpreterPath": "/usr/bin/python3",
