@@ -51,7 +51,7 @@ ARG TARGETARCH
 RUN wget http://packages.osrfoundation.org/gazebo/ubuntu-stable/pool/main/g/gazebo9/libgazebo9_9.19.0-1~bionic_${TARGETARCH}.deb \
     && dpkg -i libgazebo9_9.19.0-1~bionic_${TARGETARCH}.deb \
     && rm libgazebo9_9.19.0-1~bionic_${TARGETARCH}.deb
-
+    
 ## Install Gazebo development package:
 RUN apt-get -y install libgazebo9-dev
 # Add Gazebo's install directory to CMAKE_PREFIX_PATH:

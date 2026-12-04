@@ -1,0 +1,93 @@
+{
+	"checkpoint_count": 8,
+	"checkpoints": [
+		{
+			"checkpoint_id": 1,
+			"position": [1.4421152111823452, -0.5013235815457989, 0.6649623093633403],
+			"marker_pose": {
+				"position": [1.451, -1.001, 0.6806],
+				"quaternion": [-0.707106781187, 0.0, 0.0, 0.707106781187]
+			},
+			"score_bands": [
+				{ "radius": 0.1, "level": 3 },
+				{ "radius": 0.2, "level": 2 },
+				{ "radius": 0.3, "level": 1 }
+			],
+			"attitude": {
+				"quaternion": [
+					0.705928907230986, -0.689998801417597, 0.12254331978784033,
+					-0.10270913665940805
+				],
+				"centering_bands": [
+					{ "angle": 10.0, "level": 3 },
+					{ "angle": 20.0, "level": 2 },
+					{ "angle": 30.0, "level": 1 }
+				],
+				"roll_bands": [
+					{ "angle": 10.0, "level": 3 },
+					{ "angle": 20.0, "level": 2 },
+					{ "angle": 30.0, "level": 1 }
+				]
+			}
+		},
+		{
+			"checkpoint_id": 2,
+			"position": [3.059180873699509, -0.509004497452203, 0.7402557383708848],
+			"marker_pose": {
+				"position": [2.973, -1.001, 0.7176],
+				"quaternion": [-0.5, 0.5, 0.5, 0.5]
+			},
+			"score_bands": [
+				{ "radius": 0.1, "level": 3 },
+				{ "radius": 0.2, "level": 2 },
+				{ "radius": 0.3, "level": 1 }
+			],
+			"attitude": {
+				"quaternion": [
+					-0.5964094852045078, 0.6958817082188617, 0.31926403158813305,
+					-0.24107022267087408
+				],
+				"centering_bands": [
+					{ "angle": 10.0, "level": 3 },
+					{ "angle": 20.0, "level": 2 },
+					{ "angle": 30.0, "level": 1 }
+				],
+				"roll_bands": [
+					{ "angle": 10.0, "level": 3 },
+					{ "angle": 20.0, "level": 2 },
+					{ "angle": 30.0, "level": 1 }
+				]
+			}
+		},
+		{
+			"checkpointid": 4,
+			"position": [4.287444970637634, -0.5210338234024184, 0.43148503115155806],
+			"marker_pose": {
+				"position": [4.181, -1.001, 0.5226],
+				"quaternion": [-0.5, 0.5343432, 0.234233425, 0.5]
+			},
+			"score_bands": [
+				{ "radius": 0.1, "level": 3 },
+				{ "radius": 0.2, "level": 2 },
+				{ "radius": 0.3, "level": 1 }
+			],
+			"attitude": {
+				"quaternion": [
+					-0.4519629714435479, 0.6519245411692478, 0.4259569969596695,
+					-0.43506838750509635
+				],
+				"centering_bands": [
+					{ "angle": 10.0, "level": 3 },
+					{ "angle": 20.0, "level": 2 },
+					{ "angle": 30.0, "level": 1 }
+				],
+				"roll_bands": [
+					{ "angle": 10.0, "level": 3 },
+					{ "angle": 20.0, "level": 2 },
+					{ "angle": 30.0, "level": 1 }
+				]
+			}
+		}
+	],
+	"goalpoint_id": 12
+}

@@ -24,7 +24,7 @@ class UserTemplate {
 public:
     UserTemplate(ros::NodeHandle& nh) :
         nh_(nh),
-        command_client_("/ctl/command", true),
+        command_client_("/ctl/command", true), // Requests control 
         checkpoint_client_("/event/checkpoint_passed", true),
         action_active_(false),
         started_(false)
@@ -90,7 +90,7 @@ private:
         std::string payload = service.response.message; // Stores the coordinates of the checkpoints in a json string
         std::replace(payload.begin(), payload.end(), '\n', ' '); // Turns the string into a one-liner
 
-        // Using regex, we extract the values we need
+        // Using regex, we extract the values we need in an interable form
         const std::regex checkpoint_regex("\\\"checkpoint_id\\\"\\s*:\\s*(-?[0-9]+).*?\\\"position\\\"\\s*:\\s*\\[\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)");
         std::sregex_iterator it(payload.begin(), payload.end(), checkpoint_regex);
         std::sregex_iterator end;
@@ -144,13 +144,16 @@ private:
         return true;
     }
 
+    // Move to a target set in CtlCommandGoal
     bool moveToCheckpoint(const CheckpointTarget& target) {
-        command_client_.waitForServer();
-        ib2_msgs::CtlCommandGoal goal;
+        command_client_.waitForServer(); // wait until the command client is advertised
+        ib2_msgs::CtlCommandGoal goal; // take the data from the command service
         goal.target = target.pose;
-        goal.type.type = ib2_msgs::CtlStatusType::MOVE_TO_ABSOLUTE_TARGET;
+        goal.type.type = ib2_msgs::CtlStatusType::MOVE_TO_ABSOLUTE_TARGET; // define the type to be moving
         action_active_ = true;
-        command_client_.sendGoal(goal);
+        command_client_.sendGoal(goal); // send the target position to the command client
+
+        // Check if its done moving
         while (!ros::isShuttingDown()) {
             if (command_client_.waitForResult(ros::Duration(0.2))) {
                 action_active_ = false;
