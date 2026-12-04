@@ -6,12 +6,12 @@ A pose contains both the position coordinates and the rotation quaternion
 
 ### Quaternion
 
-Long story short, this basically allows us to represent an object's orientation in 3D space as a sum rather than discrete angles.
+Long story short, this basically allows us to represent an object's orientation in 3D space as a complex number rather than discrete angles.
 
 Represented as such:
 
 $$
-H = a + bi + cj + dk
+H = w + xi + yj + zk
 $$
 
 Where $i j \text{ and } k$ are imaginary parts
@@ -26,7 +26,41 @@ The caveat is that rotations in 2D don't depend on the order that they are rotat
 
 However, in 3D, the order of rotations do matter (they are **NOT** commutative). Merely using three (3) discrete angles to represent 3D orientation (See [Euler Angles](https://en.wikipedia.org/wiki/Euler_angles)) will produce an issue known as [Gimbal Lock](https://en.wikipedia.org/wiki/Gimbal_lock).
 
-For more information, watch this video: https://www.youtube.com/watch?v=cSMVlTa-mfE
+Quaternion multiplication is **NOT** commutative, therefore:
+
+$$
+q_A q_B \neq q_B q_A
+$$
+
+This basically means that tilting in the x-axis first then the y-axis will **NOT** produce the same final orientation as tilting in the y-axis first then the x-axis. We can retain this property due to the fact that:
+
+$$
+i^2 = j^2 = k^2 = ijk = -1
+$$
+
+And a consequence of this gives us the cyclical nature of quaternion multiplication:
+
+$$
+\begin{align}
+ij &= k \\
+jk &= i \\
+ki &= j
+\end{align}
+$$
+
+However, remember that quaternion multiplication is **NOT** commutative, this makes it so that:
+
+$$
+\begin{align}
+ji &= -k \\
+kj &= -i \\
+ik &= -j
+\end{align}
+$$
+
+These properties may look similar to vector multiplication (specifically the cross product) because we actually treat a 3D vector (with $xy \text{ and } z$ components) as a quaternion where the real part ($w$) is equal to zero.
+
+Of course, I am glossing over a few things here, such as how we actually use half angles to get our desired rotation. So for more information, watch this video: https://www.youtube.com/watch?v=cSMVlTa-mfE
 
 But in essence, this lets us manipulate the orientation using some multiplication rather than going for complex trigonometric calculations.
 
