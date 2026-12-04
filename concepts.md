@@ -11,7 +11,7 @@ Long story short, this basically allows us to represent an object's orientation 
 Represented as such:
 
 $$
-\bold{H} = a + bi + cj + dk
+H = a + bi + cj + dk
 $$
 
 Where $i j \text{ and } k$ are imaginary parts
@@ -19,7 +19,7 @@ Where $i j \text{ and } k$ are imaginary parts
 This borrows from the idea that we can represent a vector in 2D space as a complex number like:
 
 $$
-\bold{A} = a + bi
+A = a + bi
 $$
 
 The caveat is that rotations in 2D don't depend on the order that they are rotated (they are commutative). Meaning that rotating about the real axis before the $i$-axis will produce the same output as doing the opposite order.
