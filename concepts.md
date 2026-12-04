@@ -22,7 +22,7 @@ $$
 A = a + bi
 $$
 
-The caveat is that rotations in 2D don't depend on the order that they are rotated (they are commutative). Meaning that rotating about the real axis before the $i$-axis will produce the same output as doing the opposite order.
+The caveat is that rotations in 2D don't depend on the order that they are rotated (they are commutative). Meaning that rotating by $\alpha$ then $\beta$ will produce the same output as rotating by $\beta$ then $\alpha$.
 
 However, in 3D, the order of rotations do matter (they are **NOT** commutative). Merely using three (3) discrete angles to represent 3D orientation (See [Euler Angles](https://en.wikipedia.org/wiki/Euler_angles)) will produce an issue known as [Gimbal Lock](https://en.wikipedia.org/wiki/Gimbal_lock).
 
@@ -60,9 +60,11 @@ $$
 
 These properties may look similar to vector multiplication (specifically the cross product) because we actually treat a 3D vector (with $xy \text{ and } z$ components) as a quaternion where the real part ($w$) is equal to zero.
 
-Of course, I am glossing over a few things here, such as how we actually use half angles to get our desired rotation. So for more information, watch this video: https://www.youtube.com/watch?v=cSMVlTa-mfE
+Of course, I am glossing over a few things here, such as how $v \mapsto qvq^*$ and how we actually use half angles to get our desired rotation. So for more information, watch this video: https://www.youtube.com/watch?v=cSMVlTa-mfE
 
-But in essence, this lets us manipulate the orientation using some multiplication rather than going for complex trigonometric calculations.
+But in essence, this lets us manipulate the orientation using some multiplication while instead of complex trigonometric equations while avoiding gimbal lock.
+
+Note that the trigonometric equations don't disappear. It's more accurate to say that they just don't happen every frame/loop iteration. It makes it somewhat easier to interpolate between orientations.
 
 ## Regex
 
