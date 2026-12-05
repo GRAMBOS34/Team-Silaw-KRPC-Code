@@ -1,6 +1,6 @@
 #include "checkpoint_read.h"
 
-std::vector<int> CPR::getCheckpointIDs(std::string &payload){
+std::vector<int> cpr::getCheckpointIDs(std::string &payload){
     std::vector<int> checkpointIDs;
 
     // Using regex, we extract the values we need in an interable form
@@ -16,7 +16,7 @@ std::vector<int> CPR::getCheckpointIDs(std::string &payload){
     return checkpointIDs;
 }
 
-positionList CPR::getPositions(std::string &payload){
+cpr::positionList cpr::getPositions(std::string &payload){
     positionList targetPositions;
 
     const std::regex position_regex("\\\"position\\\"\\s*:\\s*\\[\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)");
@@ -24,7 +24,7 @@ positionList CPR::getPositions(std::string &payload){
     std::sregex_iterator end;
 
     for (; it != end; ++it){
-        position currentTargetPos;
+        cpr::position currentTargetPos;
 
         currentTargetPos.x = std::stod((*it)[1]);
         currentTargetPos.y = std::stod((*it)[2]);
@@ -36,7 +36,7 @@ positionList CPR::getPositions(std::string &payload){
     return targetPositions;
 }
 
-quaternionList CPR::getQuaternions(std::string &payload){
+cpr::quaternionList cpr::getQuaternions(std::string &payload){
     quaternionList quaternions;
 
     const std::regex position_regex("\\\"quaternion\\\"\\s*:\\s*\\[\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*");
@@ -44,7 +44,7 @@ quaternionList CPR::getQuaternions(std::string &payload){
     std::sregex_iterator end;
 
     for (; it != end; ++it){
-        quaternion currentTargetQuat;
+        cpr::quaternion currentTargetQuat;
 
         currentTargetQuat.w = std::stod((*it)[1]);
         currentTargetQuat.x = std::stod((*it)[2]);
@@ -57,18 +57,18 @@ quaternionList CPR::getQuaternions(std::string &payload){
     return quaternions;
 }
 
-std::map<int, pose> CPR::checkpointPositions(
+std::map<int, cpr::pose> cpr::checkpointPositions(
     std::vector<int> &vectorIDs, 
     positionList &positions, 
     quaternionList &quaternions
 ){
-    std::map <int, pose> poses;
+    std::map <int, cpr::pose> poses;
 
     for (int i = 0; i < vectorIDs.size(); i++){
         int positionIdx = i * 2; // because each list has 2 elements per item in each list
         int quaternionIdx = positionIdx + 1; // skips over to odd numbers since we want the one in the "attitude"
 
-        pose currentPose;
+        cpr::pose currentPose;
         currentPose.coords = positions[positionIdx];
         currentPose.orientation = quaternions[quaternionIdx];
 
@@ -78,18 +78,18 @@ std::map<int, pose> CPR::checkpointPositions(
     return poses;
 }
 
-std::map<int, pose> CPR::markerPositions(
+std::map<int, cpr::pose> cpr::markerPositions(
     std::vector<int> &vectorIDs, 
     positionList &positions, 
     quaternionList &quaternions
 ){
-    std::map <int, pose> poses;
+    std::map <int, cpr::pose> poses;
 
     for (int i = 0; i < vectorIDs.size(); i++){
         int quaternionIdx = i * 2; // gets the quats in even indices since those are inside "marker_pose"
         int positionIdx = quaternionIdx + 1; // skip over to odd indices since we want the one in "marker_pose"
 
-        pose currentPose;
+        cpr::pose currentPose;
         currentPose.coords = positions[positionIdx];
         currentPose.orientation = quaternions[quaternionIdx];
 

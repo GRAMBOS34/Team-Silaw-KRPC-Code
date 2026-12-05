@@ -135,8 +135,8 @@ int main() {
 
     std::cout << "Checkpoint ID: " << search_id << "\n";
     std::cout << "Checkpoint Position: " << checkpointData[search_id].coords.x << ", " << checkpointData[search_id].coords.y << ", " << checkpointData[search_id].coords.z << "\n";
-    std::cout << "Checkpoint Quaternion: " << checkpointData[search_id].orientation.w << ", " << checkpointData[search_id].orientation.x << ", " << checkpointData[search_id].orientation.y << ", " << checkpointData[search_id].orientation.z << "\n";
+    std::cout << "Checkpoint Quaternion: " << checkpointData[search_id].orientation.x << ", " << checkpointData[search_id].orientation.y << ", " << checkpointData[search_id].orientation.z << ", " << checkpointData[search_id].orientation.w << "\n";
     std::cout << "Marker Position: " << markerData[search_id].coords.x << ", " << markerData[search_id].coords.y << ", " << markerData[search_id].coords.z << "\n";
-    std::cout << "Marker Quaternion: " << markerData[search_id].orientation.w << ", " << markerData[search_id].orientation.x << ", " << markerData[search_id].orientation.y << ", " << markerData[search_id].orientation.z << "\n";
+    std::cout << "Marker Quaternion: " << markerData[search_id].orientation.x << ", " << markerData[search_id].orientation.y << ", " << markerData[search_id].orientation.z << ", " << markerData[search_id].orientation.w << "\n";
     return 0;
 }

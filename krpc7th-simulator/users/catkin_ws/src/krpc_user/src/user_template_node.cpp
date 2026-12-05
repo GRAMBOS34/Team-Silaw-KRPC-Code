@@ -15,6 +15,8 @@
 #include <regex>
 #include <string>
 
+#include "../include/checkpoint_read.h"
+
 struct CheckpointTarget {
     int checkpoint_id;
     geometry_msgs::PoseStamped pose;
@@ -90,57 +92,28 @@ private:
         std::string payload = service.response.message; // Stores the coordinates of the checkpoints in a json string
         std::replace(payload.begin(), payload.end(), '\n', ' '); // Turns the string into a one-liner
 
-        // Using regex, we extract the values we need in an interable form
-        const std::regex checkpoint_regex("\\\"checkpoint_id\\\"\\s*:\\s*(-?[0-9]+).*?\\\"position\\\"\\s*:\\s*\\[\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)");
-        std::sregex_iterator it(payload.begin(), payload.end(), checkpoint_regex);
-        std::sregex_iterator end;
+        std::vector<int> idList = cpr::getCheckpointIDs(payload);
+        cpr::positionList positions = cpr::getPositions(payload);
+        cpr::quaternionList quaternions = cpr::getQuaternions(payload);
 
-        bool found = false;
-        for (; it != end; ++it) {
-            int id = std::stoi((*it)[1]); // Converts the string into an integer
-            if (found && id >= target.checkpoint_id) continue;
+        std::map<int, cpr::pose> checkpointData = cpr::checkpointPositions(idList, positions, quaternions);
+        std::map<int, cpr::pose> markerData = cpr::markerPositions(idList, positions, quaternions);
 
-            // Peek at the next match to find where the current checkpoint data ends
-            std::sregex_iterator next = it;
-            ++next;
+        int firstCheckpoint_ID = idList[0];
 
-            // Convert the output of position() to a std::size_t
-            const std::size_t checkpoint_start = static_cast<std::size_t>(it->position());
+        target.checkpoint_id = firstCheckpoint_ID;
 
-            // The chunk for this checkpoint runs from its match start to the next match start, or the end of the string if it's the last one.
-            const std::size_t checkpoint_end = next == end
-                ? payload.size()
-                : static_cast<std::size_t>(next->position());
+        // Define the position
+        target.pose.pose.position.x = positions[firstCheckpoint_ID].x;
+        target.pose.pose.position.y = positions[firstCheckpoint_ID].y;
+        target.pose.pose.position.z = positions[firstCheckpoint_ID].z;
 
+        target.pose.pose.orientation.x = quaternions[firstCheckpoint_ID].x;
+        target.pose.pose.orientation.y = quaternions[firstCheckpoint_ID].y;
+        target.pose.pose.orientation.z = quaternions[firstCheckpoint_ID].z;
+        target.pose.pose.orientation.w = quaternions[firstCheckpoint_ID].w;
 
-            // Define the default position and orientation of the target
-            target.checkpoint_id = id;
-            target.pose.pose.position.x = std::stod((*it)[2]);
-            target.pose.pose.position.y = std::stod((*it)[3]);
-            target.pose.pose.position.z = std::stod((*it)[4]);
-            target.pose.pose.orientation.x = 0.0;
-            target.pose.pose.orientation.y = 0.0;
-            target.pose.pose.orientation.z = 0.0;
-            target.pose.pose.orientation.w = 1.0;
-
-            // Define the current checkpoint
-            // Basically pulls out the current checkpoint from the payload of all checkpoints
-            const std::string checkpoint_json = payload.substr(checkpoint_start, checkpoint_end - checkpoint_start);
-
-            // Define the regex used for the quaternion
-            const std::regex quaternion_regex("\\\"quaternion\\\"\\s*:\\s*\\[\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)\\s*,\\s*(-?[0-9.eE+]+)");
-            std::smatch quaternion_match;
-
-            // Update the orientation based on the new quaternion
-            if (std::regex_search(checkpoint_json, quaternion_match, quaternion_regex)) {
-                target.pose.pose.orientation.x = std::stod(quaternion_match[1]); // Uses a double float
-                target.pose.pose.orientation.y = std::stod(quaternion_match[2]);
-                target.pose.pose.orientation.z = std::stod(quaternion_match[3]);
-                target.pose.pose.orientation.w = std::stod(quaternion_match[4]);
-            }
-            found = true;
-        }
-        if (found) ROS_INFO("selected checkpoint_id=%d", target.checkpoint_id);
+        ROS_INFO("selected checkpoint_id=%d", target.checkpoint_id);
         return true;
     }
 
