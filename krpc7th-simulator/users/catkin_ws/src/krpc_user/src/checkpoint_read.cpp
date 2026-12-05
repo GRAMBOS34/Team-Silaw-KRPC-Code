@@ -66,7 +66,28 @@ std::map<int, pose> CPR::checkpointPositions(
 
     for (int i = 0; i < vectorIDs.size(); i++){
         int positionIdx = i * 2; // because each list has 2 elements per item in each list
-        int quaternionIdx = i + 1; // skips over to odd numbers since we want the one in the "attitude"
+        int quaternionIdx = positionIdx + 1; // skips over to odd numbers since we want the one in the "attitude"
+
+        pose currentPose;
+        currentPose.coords = positions[positionIdx];
+        currentPose.orientation = quaternions[quaternionIdx];
+
+        poses[vectorIDs[i]] = currentPose;
+    }
+
+    return poses;
+}
+
+std::map<int, pose> CPR::markerPositions(
+    std::vector<int> &vectorIDs, 
+    positionList &positions, 
+    quaternionList &quaternions
+){
+    std::map <int, pose> poses;
+
+    for (int i = 0; i < vectorIDs.size(); i++){
+        int quaternionIdx = i * 2; // gets the quats in even indices since those are inside "marker_pose"
+        int positionIdx = quaternionIdx + 1; // skip over to odd indices since we want the one in "marker_pose"
 
         pose currentPose;
         currentPose.coords = positions[positionIdx];

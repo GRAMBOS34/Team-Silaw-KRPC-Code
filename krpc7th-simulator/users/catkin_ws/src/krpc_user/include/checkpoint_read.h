@@ -26,4 +26,9 @@ namespace CPR{
         std::vector<int> &vectorIDs, 
         positionList &positions, 
         quaternionList &quaternions);
+
+    std::map<int, pose> markerPositions(
+        std::vector<int> &vectorIDs, 
+        positionList &positions, 
+        quaternionList &quaternions);
 }
